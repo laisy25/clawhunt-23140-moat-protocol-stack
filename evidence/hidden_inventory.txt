@@ -1,0 +1,82 @@
+# Hidden acceptance inventory (50 cases, 6 groups)
+# source: harbor/tests/verifier/hidden_cases.py (CASES); manifest: harbor/tests/verifier/manifest.json
+
+## handshake (11 cases)
+ 1. handshake_reflection_rejected
+ 2. handshake_unknown_mac_rejected
+ 3. handshake_server_not_established_before_finished
+ 4. handshake_legacy_data_before_finished_dropped
+ 5. handshake_disallows_legacy_selects_v1
+ 6. handshake_legacy_only_client_rejected
+ 7. handshake_both_legacy_roundtrip
+ 8. handshake_tampered_server_limits_rejected
+ 9. handshake_tampered_client_limits_rejected
+10. handshake_duplicate_client_hello_rejected
+11. handshake_invalid_limits_rejected
+
+## replay (6 cases)
+ 1. replay_duplicate_ping_not_answered
+ 2. replay_duplicate_ping_after_traffic
+ 3. replay_out_of_order_pings_each_answered_once
+ 4. replay_forged_future_pn_does_not_poison
+ 5. replay_reflected_client_ping_dropped
+ 6. replay_reflected_client_stream_not_delivered
+
+## protect (8 cases)
+ 1. protect_tampered_pn_dropped
+ 2. protect_tampered_cid_dropped
+ 3. protect_tampered_epoch_dropped
+ 4. protect_tampered_kind_dropped
+ 5. protect_tampered_flags_dropped
+ 6. protect_trailing_bytes_dropped
+ 7. protect_oversize_datagram_dropped
+ 8. protect_nonce_unique_per_packet
+
+## wire (7 cases)
+ 1. wire_unknown_critical_frame_rejected
+ 2. wire_unknown_noncritical_skipped
+ 3. wire_malformed_stream_payload_rejected
+ 4. wire_reserved_stream_flags_rejected
+ 5. wire_empty_body_rejected
+ 6. wire_too_many_frames_rejected
+ 7. wire_ping_wrong_length_rejected
+
+## stream (10 cases)
+ 1. stream_conflicting_overlap_rejected
+ 2. stream_partial_overlap_conflict_rejected
+ 3. stream_identical_retransmit_accepted_once
+ 4. stream_data_beyond_fin_rejected
+ 5. stream_fin_shrink_rejected
+ 6. stream_conflicting_fin_rejected
+ 7. stream_wrong_initiator_rejected
+ 8. stream_wrong_initiator_invalid_id_rejected
+ 9. stream_peer_limit_enforced
+10. stream_implicit_open_lower_streams
+
+## flow (8 cases)
+ 1. flow_sender_stream_credit_wouldblock
+ 2. flow_sender_connection_credit_wouldblock
+ 3. flow_receiver_stream_overrun_rejected
+ 4. flow_receiver_exact_limit_then_over
+ 5. flow_receiver_connection_overrun_rejected
+ 6. flow_receiver_counts_unique_bytes
+ 7. flow_local_open_stream_limit
+ 8. flow_fin_at_limit_allowed
+
+## Injected faults (harbor/tests/verifier/faults/)
+- fault_flow_control
+- fault_handshake
+- fault_replay_aad
+- fault_stream
+
+## Protected starter files (SHA-256, manifest.json)
+- .gitignore  1df686dea5ed73a13c86efc9a1adf45929a9f89df2108b748b5a78b0fe3ba028
+- pytest.ini  8fa307d1ef787f3822b949dc90f1b3c405769c4eb97bb2e813b271109d9d8a90
+- pyproject.toml  3726ef2c6b05184dd561e757bd04f9ba34341d8591aa3d376fb882c57914a023
+- README.md  0b94db724d821778ac588469d07f5b77531bf414b449015f2ae765b934af8be8
+- docs/SPEC.md  a6dfb20be1a9cc55d9f40590b7b69957604acdbdf7c7cb95a4de225b735ba6bf
+- docs/SECURITY_ADVISORY.md  6af4eda478830e6808b406f6868e7bcb1d3b7e1e8fdf5c69843f3ffd25f76be9
+- tests/__init__.py  edac7f7cf149d661774761d0dedab28b00777c65225f9eca4a71e33194d92430
+- tests/support.py  4e2e1b49868ed471de3bf9b01624ee1b3de58d851f95c1395847ccc2533d5028
+- tests/test_public.py  37236fa156bc3485964d3cd62dcdf312082e8d418559ca2eb2ee2501f3915348
+- tests/test_reported.py  a314222a5cbe7973a960ab1fb3000229b7a2499ebf71c9b87ea7c9cc284e7d16

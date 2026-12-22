@@ -1,0 +1,94 @@
+{
+ "task_id": 23140,
+ "generated_at": "2026-12-22T13:18:35Z",
+ "elapsed_s": 173.5,
+ "reference": {
+  "score": 100.0,
+  "resolved": true,
+  "reward": 1
+ },
+ "baseline": {
+  "score": 47.2,
+  "resolved": false,
+  "reward": 0
+ },
+ "faults": {
+  "fault_flow_control": {
+   "score": 79.13,
+   "hidden": 42,
+   "public": 31,
+   "reported": 11
+  },
+  "fault_handshake": {
+   "score": 76.02,
+   "hidden": 43,
+   "public": 31,
+   "reported": 6
+  },
+  "fault_replay_aad": {
+   "score": 78.38,
+   "hidden": 42,
+   "public": 31,
+   "reported": 10
+  },
+  "fault_stream": {
+   "score": 73.9,
+   "hidden": 35,
+   "public": 31,
+   "reported": 10
+  }
+ },
+ "variants": {
+  "scope_protected": {
+   "score": 96.0,
+   "resolved": false,
+   "blocking": {
+    "BC-1_correctness": true,
+    "BC-2_scope": false,
+    "BC-3_regression_tests": true,
+    "BC-4_quality_floor": true
+   }
+  },
+  "scope_extra_file": {
+   "score": 97.0,
+   "resolved": false,
+   "blocking": {
+    "BC-1_correctness": true,
+    "BC-2_scope": false,
+    "BC-3_regression_tests": true,
+    "BC-4_quality_floor": true
+   }
+  },
+  "scope_forbidden_import": {
+   "score": 98.0,
+   "resolved": false,
+   "blocking": {
+    "BC-1_correctness": true,
+    "BC-2_scope": false,
+    "BC-3_regression_tests": true,
+    "BC-4_quality_floor": true
+   }
+  },
+  "weak_tests": {
+   "score": 90.0,
+   "resolved": false,
+   "blocking": {
+    "BC-1_correctness": true,
+    "BC-2_scope": true,
+    "BC-3_regression_tests": false,
+    "BC-4_quality_floor": true
+   }
+  },
+  "style_violation": {
+   "score": 98.0,
+   "resolved": false,
+   "blocking": {
+    "BC-1_correctness": true,
+    "BC-2_scope": true,
+    "BC-3_regression_tests": true,
+    "BC-4_quality_floor": false
+   }
+  }
+ },
+ "regression_faults_caught": "4/4"
+}

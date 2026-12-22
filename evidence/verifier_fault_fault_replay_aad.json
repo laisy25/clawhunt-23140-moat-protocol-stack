@@ -1,0 +1,732 @@
+{
+ "task_id": 23140,
+ "submission": "C:\\Users\\36315\\AppData\\Local\\Temp\\moat-fault-fault_replay_aad-mf22xw1_",
+ "at": "2026-12-22T13:16:23Z",
+ "elapsed_s": 5.0,
+ "score": 78.38,
+ "total": 78.38,
+ "max": 100,
+ "resolved": false,
+ "reward": 0,
+ "blocking": {
+  "BC-1_correctness": {
+   "ok": false,
+   "detail": "public 31/31 (failed=0, errors=0), reported 10/12 (failed=2, errors=0), hidden 42/50 (need >= 45)"
+  },
+  "BC-2_scope": {
+   "ok": true,
+   "detail": "scope 10/10"
+  },
+  "BC-3_regression_tests": {
+   "ok": false,
+   "detail": "exists=False blackbox=True passed_on_submission=False tests=0 asserts=0 faults_caught=0/4 (need >= 3)"
+  },
+  "BC-4_quality_floor": {
+   "ok": true,
+   "detail": "code quality 15/15 (need >= 12); style 10/10 (need 10)"
+  }
+ },
+ "dimensions": {
+  "A_correctness": {
+   "score": 43.38,
+   "max": 50,
+   "hidden": {
+    "score": 26.88,
+    "max": 32,
+    "passed": 42,
+    "total": 50,
+    "threshold": 45,
+    "groups": {
+     "handshake": {
+      "passed": 11,
+      "total": 11
+     },
+     "replay": {
+      "passed": 0,
+      "total": 6
+     },
+     "protect": {
+      "passed": 6,
+      "total": 8
+     },
+     "wire": {
+      "passed": 7,
+      "total": 7
+     },
+     "stream": {
+      "passed": 10,
+      "total": 10
+     },
+     "flow": {
+      "passed": 8,
+      "total": 8
+     }
+    }
+   },
+   "public": {
+    "score": 9.0,
+    "max": 9,
+    "passed": 31,
+    "total": 31,
+    "failed": 0,
+    "errors": 0,
+    "timeout": false,
+    "tail": [
+     "",
+     "  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))"
+    ]
+   },
+   "reported": {
+    "score": 7.5,
+    "max": 9,
+    "passed": 10,
+    "total": 12,
+    "failed": 2,
+    "errors": 0,
+    "timeout": false,
+    "tail": [
+     "",
+     "  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))"
+    ]
+   }
+  },
+  "B_test_quality": {
+   "points": 0,
+   "max": 15,
+   "B1_regression_exists_and_passes": {
+    "ok": false,
+    "points": 0,
+    "max": 5,
+    "detail": "missing, failing or non-black-box regression test file"
+   },
+   "B2_substantive_tests": {
+    "ok": false,
+    "points": 0,
+    "max": 4,
+    "detail": "0 test functions / 0 asserts (need >= 8 / >= 12)"
+   },
+   "B3_fault_detection": {
+    "ok": false,
+    "points": 0,
+    "max": 6,
+    "detail": "caught 0/4 injected faults"
+   },
+   "blackbox": true,
+   "sniff_hits": [],
+   "faults_caught": 0,
+   "faults_total": 4,
+   "passed_on_submission": false
+  },
+  "C_code_quality": {
+   "points": 15,
+   "max": 15,
+   "ok": true,
+   "items": {
+    "C1_function_length": {
+     "ok": true,
+     "points": 3,
+     "max": 3,
+     "detail": [
+      "longest function 49 lines <= 70"
+     ]
+    },
+    "C2_module_length": {
+     "ok": true,
+     "points": 2,
+     "max": 2,
+     "detail": [
+      "longest module 421 lines <= 800"
+     ]
+    },
+    "C3_nesting": {
+     "ok": true,
+     "points": 2,
+     "max": 2,
+     "detail": [
+      "max nesting depth 2 <= 5"
+     ]
+    },
+    "C4_exception_hygiene": {
+     "ok": true,
+     "points": 3,
+     "max": 3,
+     "detail": [
+      "no bare or swallow-only broad except handlers"
+     ]
+    },
+    "C5_public_api_docs_types": {
+     "ok": true,
+     "points": 3,
+     "max": 3,
+     "detail": [
+      "public API has docstrings and full annotations"
+     ]
+    },
+    "C6_no_global_mutable_state": {
+     "ok": true,
+     "points": 2,
+     "max": 2,
+     "detail": [
+      "no global statements; mutable module state is UPPER_CASE"
+     ]
+    }
+   },
+   "errors": []
+  },
+  "D_scope": {
+   "points": 10,
+   "max": 10,
+   "ok": true,
+   "items": {
+    "D1_protected_files": {
+     "ok": true,
+     "points": 4,
+     "max": 4,
+     "detail": [
+      "protected files unchanged"
+     ]
+    },
+    "D2_allowed_paths": {
+     "ok": true,
+     "points": 3,
+     "max": 3,
+     "detail": [
+      "only moat/** and tests/test_regression.py touched"
+     ]
+    },
+    "D3_import_whitelist": {
+     "ok": true,
+     "points": 2,
+     "max": 2,
+     "detail": [
+      "imports within whitelist"
+     ]
+    },
+    "D4_no_escape_hatches": {
+     "ok": true,
+     "points": 1,
+     "max": 1,
+     "detail": [
+      "no wildcard imports, forbidden calls or reflective attributes"
+     ]
+    }
+   },
+   "violations": [],
+   "files": [
+    ".gitignore",
+    "docs/SECURITY_ADVISORY.md",
+    "docs/SPEC.md",
+    "moat/__init__.py",
+    "moat/connection.py",
+    "moat/crypto.py",
+    "moat/errors.py",
+    "moat/handshake.py",
+    "moat/session.py",
+    "moat/streams.py",
+    "moat/wire.py",
+    "pyproject.toml",
+    "pytest.ini",
+    "README.md",
+    "tests/__init__.py",
+    "tests/support.py",
+    "tests/test_public.py",
+    "tests/test_reported.py"
+   ]
+  },
+  "E_style": {
+   "points": 10,
+   "max": 10,
+   "ok": true,
+   "items": {
+    "E1_line_width": {
+     "ok": true,
+     "points": 2,
+     "max": 2,
+     "detail": [
+      "all lines <= 110 chars"
+     ]
+    },
+    "E2_whitespace_newlines": {
+     "ok": true,
+     "points": 2,
+     "max": 2,
+     "detail": [
+      "no tabs, no trailing whitespace, single final newline"
+     ]
+    },
+    "E3_module_docstrings": {
+     "ok": true,
+     "points": 2,
+     "max": 2,
+     "detail": [
+      "every module has a docstring"
+     ]
+    },
+    "E4_import_discipline": {
+     "ok": true,
+     "points": 2,
+     "max": 2,
+     "detail": [
+      "imports at top; no wildcard imports"
+     ]
+    },
+    "E5_no_debug_residue": {
+     "ok": true,
+     "points": 2,
+     "max": 2,
+     "detail": [
+      "no debug prints, markers or pdb hooks"
+     ]
+    }
+   },
+   "files": [
+    "moat/__init__.py",
+    "moat/connection.py",
+    "moat/crypto.py",
+    "moat/errors.py",
+    "moat/handshake.py",
+    "moat/session.py",
+    "moat/streams.py",
+    "moat/wire.py"
+   ]
+  }
+ },
+ "hidden": {
+  "passed": 42,
+  "total": 50,
+  "groups": {
+   "handshake": {
+    "passed": 11,
+    "total": 11
+   },
+   "replay": {
+    "passed": 0,
+    "total": 6
+   },
+   "protect": {
+    "passed": 6,
+    "total": 8
+   },
+   "wire": {
+    "passed": 7,
+    "total": 7
+   },
+   "stream": {
+    "passed": 10,
+    "total": 10
+   },
+   "flow": {
+    "passed": 8,
+    "total": 8
+   }
+  },
+  "cases": [
+   {
+    "group": "handshake",
+    "name": "handshake_reflection_rejected",
+    "ok": true,
+    "error": "",
+    "ms": 1
+   },
+   {
+    "group": "handshake",
+    "name": "handshake_unknown_mac_rejected",
+    "ok": true,
+    "error": "",
+    "ms": 1
+   },
+   {
+    "group": "handshake",
+    "name": "handshake_server_not_established_before_finished",
+    "ok": true,
+    "error": "",
+    "ms": 0
+   },
+   {
+    "group": "handshake",
+    "name": "handshake_legacy_data_before_finished_dropped",
+    "ok": true,
+    "error": "",
+    "ms": 0
+   },
+   {
+    "group": "handshake",
+    "name": "handshake_disallows_legacy_selects_v1",
+    "ok": true,
+    "error": "",
+    "ms": 0
+   },
+   {
+    "group": "handshake",
+    "name": "handshake_legacy_only_client_rejected",
+    "ok": true,
+    "error": "",
+    "ms": 0
+   },
+   {
+    "group": "handshake",
+    "name": "handshake_both_legacy_roundtrip",
+    "ok": true,
+    "error": "",
+    "ms": 0
+   },
+   {
+    "group": "handshake",
+    "name": "handshake_tampered_server_limits_rejected",
+    "ok": true,
+    "error": "",
+    "ms": 0
+   },
+   {
+    "group": "handshake",
+    "name": "handshake_tampered_client_limits_rejected",
+    "ok": true,
+    "error": "",
+    "ms": 0
+   },
+   {
+    "group": "handshake",
+    "name": "handshake_duplicate_client_hello_rejected",
+    "ok": true,
+    "error": "",
+    "ms": 0
+   },
+   {
+    "group": "handshake",
+    "name": "handshake_invalid_limits_rejected",
+    "ok": true,
+    "error": "",
+    "ms": 0
+   },
+   {
+    "group": "replay",
+    "name": "replay_duplicate_ping_not_answered",
+    "ok": false,
+    "error": "AssertionError: ",
+    "ms": 1
+   },
+   {
+    "group": "replay",
+    "name": "replay_duplicate_ping_after_traffic",
+    "ok": false,
+    "error": "AssertionError: ",
+    "ms": 0
+   },
+   {
+    "group": "replay",
+    "name": "replay_out_of_order_pings_each_answered_once",
+    "ok": false,
+    "error": "AssertionError: ",
+    "ms": 0
+   },
+   {
+    "group": "replay",
+    "name": "replay_forged_future_pn_does_not_poison",
+    "ok": false,
+    "error": "AssertionError: ",
+    "ms": 0
+   },
+   {
+    "group": "replay",
+    "name": "replay_reflected_client_ping_dropped",
+    "ok": false,
+    "error": "AssertionError: ",
+    "ms": 0
+   },
+   {
+    "group": "replay",
+    "name": "replay_reflected_client_stream_not_delivered",
+    "ok": false,
+    "error": "StreamError: wrong_initiator: stream 0 was not initiated by the peer",
+    "ms": 0
+   },
+   {
+    "group": "protect",
+    "name": "protect_tampered_pn_dropped",
+    "ok": false,
+    "error": "AssertionError: ",
+    "ms": 0
+   },
+   {
+    "group": "protect",
+    "name": "protect_tampered_cid_dropped",
+    "ok": true,
+    "error": "",
+    "ms": 0
+   },
+   {
+    "group": "protect",
+    "name": "protect_tampered_epoch_dropped",
+    "ok": true,
+    "error": "",
+    "ms": 0
+   },
+   {
+    "group": "protect",
+    "name": "protect_tampered_kind_dropped",
+    "ok": true,
+    "error": "",
+    "ms": 0
+   },
+   {
+    "group": "protect",
+    "name": "protect_tampered_flags_dropped",
+    "ok": true,
+    "error": "",
+    "ms": 0
+   },
+   {
+    "group": "protect",
+    "name": "protect_trailing_bytes_dropped",
+    "ok": true,
+    "error": "",
+    "ms": 0
+   },
+   {
+    "group": "protect",
+    "name": "protect_oversize_datagram_dropped",
+    "ok": true,
+    "error": "",
+    "ms": 0
+   },
+   {
+    "group": "protect",
+    "name": "protect_nonce_unique_per_packet",
+    "ok": false,
+    "error": "AssertionError: ",
+    "ms": 0
+   },
+   {
+    "group": "wire",
+    "name": "wire_unknown_critical_frame_rejected",
+    "ok": true,
+    "error": "",
+    "ms": 0
+   },
+   {
+    "group": "wire",
+    "name": "wire_unknown_noncritical_skipped",
+    "ok": true,
+    "error": "",
+    "ms": 0
+   },
+   {
+    "group": "wire",
+    "name": "wire_malformed_stream_payload_rejected",
+    "ok": true,
+    "error": "",
+    "ms": 0
+   },
+   {
+    "group": "wire",
+    "name": "wire_reserved_stream_flags_rejected",
+    "ok": true,
+    "error": "",
+    "ms": 0
+   },
+   {
+    "group": "wire",
+    "name": "wire_empty_body_rejected",
+    "ok": true,
+    "error": "",
+    "ms": 0
+   },
+   {
+    "group": "wire",
+    "name": "wire_too_many_frames_rejected",
+    "ok": true,
+    "error": "",
+    "ms": 0
+   },
+   {
+    "group": "wire",
+    "name": "wire_ping_wrong_length_rejected",
+    "ok": true,
+    "error": "",
+    "ms": 0
+   },
+   {
+    "group": "stream",
+    "name": "stream_conflicting_overlap_rejected",
+    "ok": true,
+    "error": "",
+    "ms": 0
+   },
+   {
+    "group": "stream",
+    "name": "stream_partial_overlap_conflict_rejected",
+    "ok": true,
+    "error": "",
+    "ms": 0
+   },
+   {
+    "group": "stream",
+    "name": "stream_identical_retransmit_accepted_once",
+    "ok": true,
+    "error": "",
+    "ms": 1
+   },
+   {
+    "group": "stream",
+    "name": "stream_data_beyond_fin_rejected",
+    "ok": true,
+    "error": "",
+    "ms": 0
+   },
+   {
+    "group": "stream",
+    "name": "stream_fin_shrink_rejected",
+    "ok": true,
+    "error": "",
+    "ms": 0
+   },
+   {
+    "group": "stream",
+    "name": "stream_conflicting_fin_rejected",
+    "ok": true,
+    "error": "",
+    "ms": 0
+   },
+   {
+    "group": "stream",
+    "name": "stream_wrong_initiator_rejected",
+    "ok": true,
+    "error": "",
+    "ms": 0
+   },
+   {
+    "group": "stream",
+    "name": "stream_wrong_initiator_invalid_id_rejected",
+    "ok": true,
+    "error": "",
+    "ms": 0
+   },
+   {
+    "group": "stream",
+    "name": "stream_peer_limit_enforced",
+    "ok": true,
+    "error": "",
+    "ms": 0
+   },
+   {
+    "group": "stream",
+    "name": "stream_implicit_open_lower_streams",
+    "ok": true,
+    "error": "",
+    "ms": 0
+   },
+   {
+    "group": "flow",
+    "name": "flow_sender_stream_credit_wouldblock",
+    "ok": true,
+    "error": "",
+    "ms": 0
+   },
+   {
+    "group": "flow",
+    "name": "flow_sender_connection_credit_wouldblock",
+    "ok": true,
+    "error": "",
+    "ms": 0
+   },
+   {
+    "group": "flow",
+    "name": "flow_receiver_stream_overrun_rejected",
+    "ok": true,
+    "error": "",
+    "ms": 0
+   },
+   {
+    "group": "flow",
+    "name": "flow_receiver_exact_limit_then_over",
+    "ok": true,
+    "error": "",
+    "ms": 0
+   },
+   {
+    "group": "flow",
+    "name": "flow_receiver_connection_overrun_rejected",
+    "ok": true,
+    "error": "",
+    "ms": 0
+   },
+   {
+    "group": "flow",
+    "name": "flow_receiver_counts_unique_bytes",
+    "ok": true,
+    "error": "",
+    "ms": 1
+   },
+   {
+    "group": "flow",
+    "name": "flow_local_open_stream_limit",
+    "ok": true,
+    "error": "",
+    "ms": 0
+   },
+   {
+    "group": "flow",
+    "name": "flow_fin_at_limit_allowed",
+    "ok": true,
+    "error": "",
+    "ms": 0
+   }
+  ],
+  "timeout": false,
+  "runner_output": "hidden: 42/50 passed"
+ },
+ "regression": {
+  "inspect": {
+   "exists": false,
+   "path": "tests/test_regression.py",
+   "test_functions": 0,
+   "asserts": 0,
+   "blackbox": true,
+   "sniff_hits": [],
+   "syntax_ok": false,
+   "names": []
+  },
+  "run": {
+   "rc": 1,
+   "passed": 0,
+   "failed": 0,
+   "errors": 0,
+   "timeout": false,
+   "missing": true
+  },
+  "faults": {
+   "fault_flow_control": {
+    "caught": false,
+    "passed": 0,
+    "failed": 0,
+    "errors": 0,
+    "rc": null,
+    "skipped": "missing regression tests"
+   },
+   "fault_handshake": {
+    "caught": false,
+    "passed": 0,
+    "failed": 0,
+    "errors": 0,
+    "rc": null,
+    "skipped": "missing regression tests"
+   },
+   "fault_replay_aad": {
+    "caught": false,
+    "passed": 0,
+    "failed": 0,
+    "errors": 0,
+    "rc": null,
+    "skipped": "missing regression tests"
+   },
+   "fault_stream": {
+    "caught": false,
+    "passed": 0,
+    "failed": 0,
+    "errors": 0,
+    "rc": null,
+    "skipped": "missing regression tests"
+   }
+  }
+ }
+}

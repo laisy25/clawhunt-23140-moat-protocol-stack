@@ -1,0 +1,21 @@
+# ClawHunt #23140 - Moat reference solution tests and hidden acceptance cases
+
+$ python -m pytest tests/test_public.py tests/test_reported.py tests/test_regression.py -q
+................................................................         [100%]
+64 passed in 0.70s
+
+$ python -m pytest tests/test_public.py -q
+...............................                                          [100%]
+31 passed in 0.64s
+
+$ python -m pytest tests/test_reported.py -q
+............                                                             [100%]
+12 passed in 0.67s
+
+$ python -m pytest tests/test_regression.py -q
+.....................                                                    [100%]
+21 passed in 0.60s
+
+$ python harbor/tests/verifier/hidden_runner.py --workspace <reference workspace> --out hidden.jsonl
+hidden: 50/50 passed
+

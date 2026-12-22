@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "moat"
+version = "1.0.0"
+description = "Moat: a compact secure multiplexed transport stack (security-patching exercise)"
+requires-python = ">=3.10"
+dependencies = []
+
+[tool.setuptools]
+packages = ["moat"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-p no:cacheprovider"

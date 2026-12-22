@@ -1,0 +1,47 @@
+schema_version = "1.4"
+
+[task]
+name = "laisy25/moat-protocol-security"
+authors = [{ name = "laisy25" }]
+description = "Fix five security findings in Moat, a compact secure multiplexed transport stack: role-separated handshake MACs over the full transcript with strict version/state handling, authenticated packet headers with per-packet nonces and independent directional keys plus a post-authentication replay window, consistent stream reassembly/FIN/initiator limits, sender and receiver flow-control enforcement, and strict canonical wire parsing with critical-frame handling."
+keywords = [
+  "security-patching",
+  "network-protocol",
+  "transport-protocol",
+  "handshake",
+  "aead",
+  "replay-window",
+  "stream-reassembly",
+  "flow-control",
+  "protocol-parsing",
+  "python",
+  "expert",
+]
+
+[metadata]
+difficulty = "expert"
+category = "security"
+domain = "network-protocol-stack"
+task_id = "clawhunt-23140"
+source = "clawhunt-23140"
+license = "MIT (code) + CC BY 4.0 (docs)"
+estimated_agent_time_minutes = 60
+rubric = "RUBRIC.md (repository root); executable scoring in harbor/tests/verifier/run_verifier.py"
+blocking_criteria = "BLOCKING_CRITERIA.md (repository root)"
+
+[verifier]
+timeout_sec = 900.0
+
+[agent]
+timeout_sec = 3600.0
+
+[environment]
+build_timeout_sec = 900.0
+workdir = "/app"
+network_mode = "no-network"
+cpus = 2
+memory_mb = 2048
+storage_mb = 4096
+
+[solution]
+env = {}

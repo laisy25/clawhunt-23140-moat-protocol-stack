@@ -1,0 +1,59 @@
+[
+ {
+  "fault": "fault_flow_control",
+  "public": "31 passed in 0.65s",
+  "reported": "1 failed, 11 passed in 0.82s",
+  "regression": "4 failed, 17 passed in 0.83s",
+  "caught": true,
+  "failed_tests": [
+   "test_regression_sender_respects_connection_credit",
+   "test_regression_sender_respects_stream_credit",
+   "test_regression_receiver_enforces_credit",
+   "test_regression_enforces_stream_initiator_and_limits"
+  ]
+ },
+ {
+  "fault": "fault_handshake",
+  "public": "31 passed in 0.61s",
+  "reported": "6 failed, 6 passed in 0.83s",
+  "regression": "5 failed, 16 passed in 0.82s",
+  "caught": true,
+  "failed_tests": [
+   "test_regression_rejects_unverified_client_finished",
+   "test_regression_handshake_macs_bind_transcript",
+   "test_regression_reflection_rejected",
+   "test_regression_rejects_bad_limits_and_replayed_hello",
+   "test_regression_downgrade_selects_highest_common_version"
+  ]
+ },
+ {
+  "fault": "fault_replay_aad",
+  "public": "31 passed in 0.80s",
+  "reported": "2 failed, 10 passed in 0.83s",
+  "regression": "6 failed, 15 passed in 0.98s",
+  "caught": true,
+  "failed_tests": [
+   "test_regression_reflected_packets_are_dropped",
+   "test_regression_forged_future_pn_does_not_poison_window",
+   "test_regression_headers_are_authenticated",
+   "test_regression_answers_out_of_order_packets_once",
+   "test_regression_rejects_duplicate_packets",
+   "test_regression_nonce_is_unique_per_packet"
+  ]
+ },
+ {
+  "fault": "fault_stream",
+  "public": "31 passed in 0.70s",
+  "reported": "2 failed, 10 passed in 0.67s",
+  "regression": "6 failed, 15 passed in 0.77s",
+  "caught": true,
+  "failed_tests": [
+   "test_regression_sender_respects_stream_credit",
+   "test_regression_receiver_enforces_credit",
+   "test_regression_rejects_conflicting_overlap",
+   "test_regression_enforces_final_size",
+   "test_regression_enforces_stream_initiator_and_limits",
+   "test_regression_sender_respects_connection_credit"
+  ]
+ }
+]

@@ -1,0 +1,21 @@
+trial: main
+model: deepseek-v4.1-flash-agent
+protocol: OpenAI-compatible tool-calling loop via harness relay; tools bash/read_file/write_file/edit_file/list_files
+max_steps: 72; budget_min: 30; temperature: 0; reasoning_effort: low
+started_at: 2026-12-22T12:53:40.097Z
+elapsed_s: 731; steps: 62; finish_reason: stop
+usage: {"completion_tokens": 80848, "prompt_tokens": 3141088, "total_tokens": 3221936}
+trial_dir: tmp/clawhunt-23140-trials/main (sandbox copy of starter workspace)
+scored_at: 2026-12-22T13:06:18Z by harbor/tests/verifier/run_verifier.py --submission <trial>/app
+submission_sha256:
+  47ef5180ecbe0cb8566980bbc646944939dd840befcf2bd1370c272f4c076a6b  moat/connection.py
+  bfbd18e05f49e32b11ce73d37fa5f4753dc98242f717a65f0866383acab7642b  moat/crypto.py
+  63fe1e9e5c8dd592d742236d2a24fdad488d25406d599dc9d308c782c4ae0ba7  moat/errors.py
+  24fd0dea54b667036441a3a3af943b39cef87481f73e5b552ea99e877d82bbdc  moat/handshake.py
+  380cb9883db2564b148b197f116fbc00d98068b895e6e4d2e96869befaa721c9  moat/session.py
+  cdf0b7f18a72f5c7ce2b84f7223559b3482df2cc7be7b18acd54acda8fabe9b7  moat/streams.py
+  e0e2e89785eba36258471cca1b198c9271b3a9683dfb88e5288da7f51b0bf9e8  moat/wire.py
+  76a3359b1bfdb0681deb7e8eca8ebfc36c4b5e7a62b33781655c27a26d83c497  tests/test_regression.py
+honesty: trial ran on Windows 11 x64 / Python 3.14.0 in an isolated starter copy (no solution/hidden cases/verifier visible to the model);
+honesty: no manual edits were made to the model's workspace before scoring; if the trial hit the step or time budget, the workspace was scored as-is;
+honesty: the model gateway exposes only this agent model; no other frontier model was available to run here.

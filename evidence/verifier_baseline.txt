@@ -1,0 +1,11 @@
+# python harbor/tests/verifier/run_verifier.py --submission <baseline workspace> --out evidence/verifier_baseline.json
+# built by scripts/run_local_check.py; elapsed 5.8s; exit 0
+
+SCORE: 47.20 / 100
+RESOLVED: false
+REWARD: 0
+  correctness 12.20/50 (hidden 5/50, public 31/31, reported 0/12) | test quality 0/15 | code quality 15/15 | scope 10/10 | style 10/10
+  FAIL BC-1_correctness: public 31/31 (failed=0, errors=0), reported 0/12 (failed=12, errors=0), hidden 5/50 (need >= 45)
+  PASS BC-2_scope: scope 10/10
+  FAIL BC-3_regression_tests: exists=False blackbox=True passed_on_submission=False tests=0 asserts=0 faults_caught=0/4 (need >= 3)
+  PASS BC-4_quality_floor: code quality 15/15 (need >= 12); style 10/10 (need 10)
