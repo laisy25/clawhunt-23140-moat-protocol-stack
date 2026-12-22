@@ -89,3 +89,17 @@ modification (with attribution for the CC BY 4.0 documents).  Attribution:
 * **Synthetic AEAD**: Moat's packet protection is an HMAC-SHA256-based
   encrypt-then-MAC construction defined in `docs/SPEC.md` §5; it is not a
   standardised cipher suite and is intended for deterministic evaluation only.
+
+## 7. Dependency versions and licenses
+
+| Dependency | Version | License | Role |
+| --- | --- | --- | --- |
+| Python (runtime for `moat/**`, `scripts/**`) | ≥ 3.10 (host verification: CPython 3.14.0; container image: 3.12) | PSF License 2.0 | standard library only — no third-party runtime packages |
+| `pytest` (test runner only) | 9.2.0 | MIT | runs `tests/test_*.py` and the verifier's pytest subprocesses; not imported by `moat/**` |
+| `python:3.12-slim` (Docker base image) | official Docker Hub image, not built here | PSF License 2.0 + Debian package licenses (all open source) | `harbor/environment/Dockerfile` base; image was not built on this host (Docker unavailable) |
+| HMAC-SHA256 / HKDF | RFC 2104 / RFC 5869 | standards (implemented with the Python standard library `hmac`/`hashlib`) | protocol PRF and AEAD construction |
+
+No vendored third-party source code, wheels, datasets or models are included
+in the delivered package; the only external artefacts are the public
+open-source tools listed above, installed at image build / test time.
+
